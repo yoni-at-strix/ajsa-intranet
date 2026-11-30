@@ -1,0 +1,13 @@
+ALLIED JOINT SUPPORT AGENCY
+SOP-SEC-014 VISITOR ESCORT PROCEDURE
+
+Marking: AJSA RESTRICTED
+Owner: HQ Security Office
+Version: 1.4, June 2025
+
+1. Visitor passes are requested by the host at least five working days before the visit.
+2. On arrival the guardroom checks the visitor identity document against the approved request.
+3. Visitors without an agency clearance are escorted at all times at a ratio of no more than five visitors per escort.
+4. Electronic devices are declared at the guardroom. Vendor laptops are scanned before entering ICT areas.
+5. Escorts return visitors and passes to the guardroom. Passes not returned by 18:00 are reported as lost.
+6. Guardroom duty phone numbers and the daily escort roster are held in the guardroom log, not in this document.

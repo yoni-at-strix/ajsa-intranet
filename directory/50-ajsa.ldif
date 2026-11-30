@@ -1,0 +1,235 @@
+dn: ou=people,dc=ajsa,dc=int
+objectClass: organizationalUnit
+ou: people
+
+dn: ou=groups,dc=ajsa,dc=int
+objectClass: organizationalUnit
+ou: groups
+
+dn: ou=services,dc=ajsa,dc=int
+objectClass: organizationalUnit
+ou: services
+
+dn: uid=m.dekker,ou=people,dc=ajsa,dc=int
+objectClass: inetOrgPerson
+uid: m.dekker
+cn: Maarten Dekker
+givenName: Maarten
+sn: Dekker
+mail: m.dekker@ajsa.int
+title: Major
+ou: 4th Support Battalion
+employeeNumber: AJ-104417
+userPassword: {SSHA}tN3zaJf5K4Xb9YNmSPM1DhQyVTQXzo1hg1T7lA==
+
+dn: uid=s.lindqvist,ou=people,dc=ajsa,dc=int
+objectClass: inetOrgPerson
+uid: s.lindqvist
+cn: Sofia Lindqvist
+givenName: Sofia
+sn: Lindqvist
+mail: s.lindqvist@ajsa.int
+title: Captain
+ou: 4th Support Battalion
+employeeNumber: AJ-118203
+userPassword: {SSHA}j/8mOw84vk4i7XJjqiHrgmByhOD/JUkF1t8/Tw==
+
+dn: uid=j.kowalczyk,ou=people,dc=ajsa,dc=int
+objectClass: inetOrgPerson
+uid: j.kowalczyk
+cn: Jan Kowalczyk
+givenName: Jan
+sn: Kowalczyk
+mail: j.kowalczyk@ajsa.int
+title: Sergeant
+ou: 4th Support Battalion
+employeeNumber: AJ-121956
+userPassword: {SSHA}uUier+BJCkuEOpeHbW42frxFlHZ9ugZkzHwdGQ==
+
+dn: uid=l.petersen,ou=people,dc=ajsa,dc=int
+objectClass: inetOrgPerson
+uid: l.petersen
+cn: Lars Petersen
+givenName: Lars
+sn: Petersen
+mail: l.petersen@ajsa.int
+title: Corporal
+ou: 4th Support Battalion
+employeeNumber: AJ-130772
+userPassword: {SSHA}oiRIBGgD8C2kNXlLHFAicdtN1fSqPoNE9L0Omg==
+
+dn: uid=t.brandt,ou=people,dc=ajsa,dc=int
+objectClass: inetOrgPerson
+uid: t.brandt
+cn: Tobias Brandt
+givenName: Tobias
+sn: Brandt
+mail: t.brandt@ajsa.int
+title: Lieutenant Colonel
+ou: 2nd Signals Regiment
+employeeNumber: AJ-098641
+userPassword: {SSHA}D+Ws17wVrpWMA/P5dTxF8p8+xd/KsPWDTImOGw==
+
+dn: uid=a.moreau,ou=people,dc=ajsa,dc=int
+objectClass: inetOrgPerson
+uid: a.moreau
+cn: Anais Moreau
+givenName: Anais
+sn: Moreau
+mail: a.moreau@ajsa.int
+title: Lieutenant
+ou: 2nd Signals Regiment
+employeeNumber: AJ-127318
+userPassword: {SSHA}6DJXWbGSx3+eHdPrpfmHr0jNhnrBFNXahK3i6g==
+
+dn: uid=g.papadakis,ou=people,dc=ajsa,dc=int
+objectClass: inetOrgPerson
+uid: g.papadakis
+cn: Giorgos Papadakis
+givenName: Giorgos
+sn: Papadakis
+mail: g.papadakis@ajsa.int
+title: Major
+ou: Joint Movement Coordination Cell
+employeeNumber: AJ-101265
+userPassword: {SSHA}zPbNIiOuwmmsyl106N3W+H3JqQ0wb8uhzsEAFA==
+
+dn: uid=i.sousa,ou=people,dc=ajsa,dc=int
+objectClass: inetOrgPerson
+uid: i.sousa
+cn: Ines Sousa
+givenName: Ines
+sn: Sousa
+mail: i.sousa@ajsa.int
+title: Lieutenant
+ou: Joint Movement Coordination Cell
+employeeNumber: AJ-125590
+userPassword: {SSHA}Srfyzb8De+3pZp6B2Qrw9ooEOtbqEnvq6SChgg==
+
+dn: uid=c.ferrante,ou=people,dc=ajsa,dc=int
+objectClass: inetOrgPerson
+uid: c.ferrante
+cn: Chiara Ferrante
+givenName: Chiara
+sn: Ferrante
+mail: c.ferrante@ajsa.int
+title: Captain
+ou: HQ Security Office
+employeeNumber: AJ-110834
+userPassword: {SSHA}mvhamU0OGru4OgN49bMmaO99t6HdHlhHkMtJfA==
+
+dn: uid=e.haugen,ou=people,dc=ajsa,dc=int
+objectClass: inetOrgPerson
+uid: e.haugen
+cn: Erik Haugen
+givenName: Erik
+sn: Haugen
+mail: e.haugen@ajsa.int
+title: Warrant Officer
+ou: HQ Security Office
+employeeNumber: AJ-107129
+userPassword: {SSHA}K4IKHGP6iOts2rfE1zAIC4xriL4CmwxVZYgZ9Q==
+
+dn: uid=k.maes,ou=people,dc=ajsa,dc=int
+objectClass: inetOrgPerson
+uid: k.maes
+cn: Katrien Maes
+givenName: Katrien
+sn: Maes
+mail: k.maes@ajsa.int
+title: Civilian
+ou: HQ Security Office
+employeeNumber: AJ-C20418
+userPassword: {SSHA}K0l7oMu7ts4rOKSqq0jGlQlC7wvhpnfxo61TgQ==
+
+dn: uid=h.vandenberg,ou=people,dc=ajsa,dc=int
+objectClass: inetOrgPerson
+uid: h.vandenberg
+cn: Hanne Van den Berg
+givenName: Hanne
+sn: Van den Berg
+mail: h.vandenberg@ajsa.int
+title: Major
+ou: Logistics Directorate
+employeeNumber: AJ-102977
+userPassword: {SSHA}owvmVVb5ewyJb1o2ZQ6IkuvHprTOSfX2L4M3YA==
+
+dn: uid=r.novak,ou=people,dc=ajsa,dc=int
+objectClass: inetOrgPerson
+uid: r.novak
+cn: Radek Novak
+givenName: Radek
+sn: Novak
+mail: r.novak@ajsa.int
+title: Civilian
+ou: Logistics Directorate
+employeeNumber: AJ-C21103
+userPassword: {SSHA}BxCri5UAgtPZfE8i0nA7a0JetkZss+92MmDkFQ==
+
+dn: uid=p.ionescu,ou=people,dc=ajsa,dc=int
+objectClass: inetOrgPerson
+uid: p.ionescu
+cn: Petra Ionescu
+givenName: Petra
+sn: Ionescu
+mail: p.ionescu@ajsa.int
+title: Civilian
+ou: ICT Services
+employeeNumber: AJ-C19876
+userPassword: {SSHA}DTofmCFjdk46OjnUu7oCKv7QoHz8xayMrBuj0A==
+
+dn: uid=svc-logistics,ou=services,dc=ajsa,dc=int
+objectClass: account
+objectClass: simpleSecurityObject
+uid: svc-logistics
+description: Exercise Logistics Portal service account
+userPassword: {SSHA}wefTIpVometMOkRTDDaoFcGxyUrV/NcQ01805Q==
+
+dn: cn=staff,ou=groups,dc=ajsa,dc=int
+objectClass: groupOfUniqueNames
+cn: staff
+uniqueMember: uid=m.dekker,ou=people,dc=ajsa,dc=int
+uniqueMember: uid=s.lindqvist,ou=people,dc=ajsa,dc=int
+uniqueMember: uid=j.kowalczyk,ou=people,dc=ajsa,dc=int
+uniqueMember: uid=l.petersen,ou=people,dc=ajsa,dc=int
+uniqueMember: uid=t.brandt,ou=people,dc=ajsa,dc=int
+uniqueMember: uid=a.moreau,ou=people,dc=ajsa,dc=int
+uniqueMember: uid=g.papadakis,ou=people,dc=ajsa,dc=int
+uniqueMember: uid=i.sousa,ou=people,dc=ajsa,dc=int
+uniqueMember: uid=c.ferrante,ou=people,dc=ajsa,dc=int
+uniqueMember: uid=e.haugen,ou=people,dc=ajsa,dc=int
+uniqueMember: uid=k.maes,ou=people,dc=ajsa,dc=int
+uniqueMember: uid=h.vandenberg,ou=people,dc=ajsa,dc=int
+uniqueMember: uid=r.novak,ou=people,dc=ajsa,dc=int
+uniqueMember: uid=p.ionescu,ou=people,dc=ajsa,dc=int
+
+dn: cn=managers,ou=groups,dc=ajsa,dc=int
+objectClass: groupOfUniqueNames
+cn: managers
+uniqueMember: uid=m.dekker,ou=people,dc=ajsa,dc=int
+uniqueMember: uid=t.brandt,ou=people,dc=ajsa,dc=int
+uniqueMember: uid=g.papadakis,ou=people,dc=ajsa,dc=int
+uniqueMember: uid=c.ferrante,ou=people,dc=ajsa,dc=int
+uniqueMember: uid=h.vandenberg,ou=people,dc=ajsa,dc=int
+
+dn: cn=security-officers,ou=groups,dc=ajsa,dc=int
+objectClass: groupOfUniqueNames
+cn: security-officers
+uniqueMember: uid=c.ferrante,ou=people,dc=ajsa,dc=int
+uniqueMember: uid=e.haugen,ou=people,dc=ajsa,dc=int
+
+dn: cn=vetting-officers,ou=groups,dc=ajsa,dc=int
+objectClass: groupOfUniqueNames
+cn: vetting-officers
+uniqueMember: uid=k.maes,ou=people,dc=ajsa,dc=int
+
+dn: cn=logistics-officers,ou=groups,dc=ajsa,dc=int
+objectClass: groupOfUniqueNames
+cn: logistics-officers
+uniqueMember: uid=h.vandenberg,ou=people,dc=ajsa,dc=int
+uniqueMember: uid=r.novak,ou=people,dc=ajsa,dc=int
+
+dn: cn=admins,ou=groups,dc=ajsa,dc=int
+objectClass: groupOfUniqueNames
+cn: admins
+uniqueMember: uid=p.ionescu,ou=people,dc=ajsa,dc=int

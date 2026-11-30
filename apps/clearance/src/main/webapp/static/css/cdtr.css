@@ -1,0 +1,40 @@
+body { margin: 0; font-family: Tahoma, Arial, sans-serif; font-size: 13px; background: #dde3ea; color: #1a1a1a; }
+a { color: #0b4a8a; }
+.marking { background: #2e6b3a; color: #fff; text-align: center; font-size: 11px; letter-spacing: 2px; padding: 2px 0; }
+#header { background: #0f2c4c; color: #fff; padding: 12px 18px; overflow: hidden; border-bottom: 3px solid #b8962e; }
+#header .title { float: left; font-size: 19px; }
+#header .org { display: block; font-size: 11px; color: #a9bbd0; text-transform: uppercase; letter-spacing: 1px; }
+#header .who { float: right; margin-top: 12px; font-size: 12px; }
+#header .who a { color: #ffd98a; }
+#menu { background: #284b70; padding: 0 10px; }
+#menu a { display: inline-block; color: #fff; text-decoration: none; padding: 8px 12px; }
+#menu a:hover { background: #3a6594; }
+#main { background: #fff; max-width: 1040px; margin: 14px auto; padding: 16px 22px; border: 1px solid #b9c3cf; min-height: 360px; }
+#footer { text-align: center; font-size: 11px; color: #5a6672; margin: 10px 0; }
+h1 { font-size: 18px; color: #0f2c4c; border-bottom: 1px solid #ccd4dd; padding-bottom: 8px; margin: 0 0 14px; }
+h2 { font-size: 14px; color: #0f2c4c; margin: 22px 0 8px; }
+table.list { border-collapse: collapse; width: 100%; }
+table.list th { background: #d8e0ea; border: 1px solid #b9c3cf; padding: 6px 8px; text-align: left; font-size: 12px; }
+table.list td { border: 1px solid #d3dae2; padding: 6px 8px; }
+table.list tr:nth-child(even) td { background: #f4f7fa; }
+table.detail { border-collapse: collapse; width: 100%; }
+table.detail th { background: #eef2f6; border: 1px solid #d3dae2; padding: 5px 8px; width: 180px; text-align: left; vertical-align: top; }
+table.detail td { border: 1px solid #d3dae2; padding: 5px 8px; }
+.form label { display: block; font-weight: bold; margin: 10px 0 3px; }
+.form input[type=text], .form input[type=date], .form select, .form textarea { width: 400px; max-width: 100%; padding: 5px; border: 1px solid #9aa7b5; font-family: inherit; font-size: 13px; }
+.form textarea { height: 80px; }
+input[type=submit], button, a.button { background: #0f2c4c; color: #fff; border: 0; padding: 7px 14px; cursor: pointer; text-decoration: none; font-size: 12px; display: inline-block; }
+button.reject { background: #9b2c2c; }
+.filters { background: #eef2f6; border: 1px solid #d3dae2; padding: 8px 10px; margin-bottom: 12px; }
+.filters input[type=text], .filters select { padding: 4px; border: 1px solid #9aa7b5; }
+.message { background: #e6f4e6; border: 1px solid #9cc79c; padding: 8px 12px; margin-bottom: 14px; }
+.error { background: #fbe9e9; border: 1px solid #dba5a5; padding: 8px 12px; margin-bottom: 14px; }
+.note { color: #5a6672; font-size: 12px; }
+.status { padding: 2px 7px; color: #fff; font-size: 11px; background: #7a8794; }
+.status-ACTIVE, .status-APPROVED { background: #2e7d32; }
+.status-PENDING { background: #b7791f; }
+.status-EXPIRED, .status-REJECTED, .status-WITHDRAWN { background: #9b2c2c; }
+.status-SUSPENDED { background: #6b46c1; }
+.loginbox { width: 340px; margin: 40px auto; padding: 22px; border: 1px solid #b9c3cf; background: #f4f7fa; }
+.loginbox label { display: block; font-weight: bold; margin: 10px 0 3px; }
+.loginbox input[type=text], .loginbox input[type=password] { width: 100%; box-sizing: border-box; padding: 5px; border: 1px solid #9aa7b5; }

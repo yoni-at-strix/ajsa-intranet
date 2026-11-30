@@ -1,0 +1,19 @@
+{
+  "name": "elp-api",
+  "version": "0.9.2",
+  "private": true,
+  "description": "Exercise Logistics Portal API",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "jwks-rsa": "^3.1.0",
+    "morgan": "^1.10.0",
+    "pg": "^8.11.3",
+    "xml2js": "^0.6.2"
+  }
+}

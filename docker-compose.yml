@@ -1,0 +1,169 @@
+name: ajsa
+
+# AJSA intranet services.
+#   dc1      : legacy datacentre segment (directory, MySQL, Tomcat, PHP)
+#   platform : container platform segment (SSO, logistics portal)
+# The gateway is the only published entry point.
+
+services:
+  gateway:
+    build: ./gateway
+    restart: unless-stopped
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:${HTTP_PORT:-8088}:80"
+    depends_on:
+      - clearance
+      - access
+      - logistics-web
+      - logistics-api
+      - sso
+    networks: [dc1, platform]
+
+  directory:
+    build: ./directory
+    restart: unless-stopped
+    environment:
+      LDAP_ORGANISATION: "Allied Joint Support Agency"
+      LDAP_DOMAIN: "ajsa.int"
+      LDAP_ADMIN_PASSWORD: "${LDAP_ADMIN_PASSWORD}"
+      LDAP_READONLY_USER: "true"
+      LDAP_READONLY_USER_USERNAME: "svc-directory"
+      LDAP_READONLY_USER_PASSWORD: "${LDAP_READONLY_PASSWORD}"
+      LDAP_TLS: "false"
+    volumes:
+      - directory-data:/var/lib/ldap
+      - directory-config:/etc/ldap/slapd.d
+    networks: [dc1]
+
+  mysql:
+    build: ./databases/mysql
+    platform: linux/amd64
+    restart: unless-stopped
+    command: ["--character-set-server=utf8", "--collation-server=utf8_general_ci"]
+    environment:
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD}"
+      CDTR_DB_PASSWORD: "${CDTR_DB_PASSWORD}"
+      SASID_DB_PASSWORD: "${SASID_DB_PASSWORD}"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -uroot -p$$MYSQL_ROOT_PASSWORD -e 'SELECT 1 FROM sasid.sites LIMIT 1' >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    networks: [dc1]
+
+  clearance:
+    build: ./apps/clearance
+    platform: linux/amd64
+    restart: unless-stopped
+    environment:
+      CDTR_DB_URL: "jdbc:mysql://mysql:3306/cdtr?useUnicode=true&characterEncoding=UTF-8&useSSL=false"
+      CDTR_DB_USER: "cdtr"
+      CDTR_DB_PASSWORD: "${CDTR_DB_PASSWORD}"
+      CDTR_LDAP_URL: "ldap://directory:389"
+      CDTR_LDAP_BIND_DN: "cn=svc-directory,dc=ajsa,dc=int"
+      CDTR_LDAP_BIND_PASSWORD: "${LDAP_READONLY_PASSWORD}"
+      CDTR_UPLOAD_DIR: "/var/ajsa/cdtr/attachments"
+    volumes:
+      - clearance-attachments:/var/ajsa/cdtr/attachments
+    depends_on:
+      mysql:
+        condition: service_healthy
+      directory:
+        condition: service_started
+    networks: [dc1]
+
+  access:
+    build: ./apps/access
+    restart: unless-stopped
+    environment:
+      SASID_DB_HOST: "mysql"
+      SASID_DB_NAME: "sasid"
+      SASID_DB_USER: "sasid"
+      SASID_DB_PASSWORD: "${SASID_DB_PASSWORD}"
+      SASID_LDAP_HOST: "directory"
+      SASID_LDAP_BIND_DN: "cn=svc-directory,dc=ajsa,dc=int"
+      SASID_LDAP_BIND_PASSWORD: "${LDAP_READONLY_PASSWORD}"
+    volumes:
+      - access-uploads:/var/www/html/access/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+      directory:
+        condition: service_started
+    networks: [dc1]
+
+  postgres:
+    build: ./databases/postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+      ELP_DB_PASSWORD: "${ELP_DB_PASSWORD}"
+      SSO_DB_PASSWORD: "${SSO_DB_PASSWORD}"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "psql -U elp -d elp -c 'SELECT 1 FROM exercises LIMIT 1' >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    networks: [platform]
+
+  sso:
+    build: ./sso
+    restart: unless-stopped
+    command: ["start", "--import-realm"]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: "jdbc:postgresql://postgres:5432/sso"
+      KC_DB_USERNAME: sso
+      KC_DB_PASSWORD: "${SSO_DB_PASSWORD}"
+      KC_HTTP_ENABLED: "true"
+      KC_HTTP_RELATIVE_PATH: /auth
+      KC_PROXY: edge
+      KC_HOSTNAME_STRICT: "false"
+      KC_HOSTNAME_STRICT_HTTPS: "false"
+      KEYCLOAK_ADMIN: "${SSO_ADMIN_USER}"
+      KEYCLOAK_ADMIN_PASSWORD: "${SSO_ADMIN_PASSWORD}"
+      LDAP_READONLY_PASSWORD: "${LDAP_READONLY_PASSWORD}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      directory:
+        condition: service_started
+    networks: [platform, dc1]
+
+  logistics-api:
+    build: ./apps/logistics/api
+    restart: unless-stopped
+    environment:
+      PORT: "3000"
+      DATABASE_URL: "postgres://elp:${ELP_DB_PASSWORD}@postgres:5432/elp"
+      OIDC_ISSUER: "${PUBLIC_BASE_URL:-http://localhost:8088}/auth/realms/ajsa"
+      OIDC_JWKS_URI: "http://sso:8080/auth/realms/ajsa/protocol/openid-connect/certs"
+      OIDC_CLIENT_ID: "logistics-portal"
+      PERSONNEL_WS_URL: "http://clearance:8080/clearance/services/personnel"
+      PERSONNEL_WS_USER: "svc-logistics"
+      PERSONNEL_WS_PASSWORD: "${SVC_LOGISTICS_PASSWORD}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [platform, dc1]
+
+  logistics-web:
+    build: ./apps/logistics/web
+    restart: unless-stopped
+    networks: [platform]
+
+networks:
+  dc1:
+  platform:
+
+volumes:
+  directory-data:
+  directory-config:
+  mysql-data:
+  postgres-data:
+  clearance-attachments:
+  access-uploads:

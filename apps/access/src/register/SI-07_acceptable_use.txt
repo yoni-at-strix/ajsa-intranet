@@ -1,0 +1,13 @@
+ALLIED JOINT SUPPORT AGENCY
+SECURITY INSTRUCTION 07
+ACCEPTABLE USE OF AGENCY ICT
+
+Marking: AJSA UNMARKED
+Issued by: HQ Security Office
+Version: 3.1, February 2025
+
+1. Agency ICT systems are provided for official duties. Limited private use is tolerated where it does not interfere with duty.
+2. Users sign in with their own directory account. Accounts and passwords are never shared.
+3. Removable media may only be connected after scanning at a guardroom or ICT Services kiosk.
+4. Information marked AJSA RESTRICTED or above is not sent to private e-mail or stored on private devices.
+5. Suspected misuse is reported through the Site Access and Security Incident Desk.
