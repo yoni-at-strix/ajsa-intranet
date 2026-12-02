@@ -183,7 +183,7 @@ objectClass: account
 objectClass: simpleSecurityObject
 uid: svc-logistics
 description: Exercise Logistics Portal service account
-userPassword: {SSHA}wefTIpVometMOkRTDDaoFcGxyUrV/NcQ01805Q==
+userPassword: @SVC_LOGISTICS_HASH@
 
 dn: cn=staff,ou=groups,dc=ajsa,dc=int
 objectClass: groupOfUniqueNames

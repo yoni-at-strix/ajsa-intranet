@@ -20,7 +20,10 @@ services:
     networks: [dc1, platform]
 
   directory:
-    build: ./directory
+    build:
+      context: ./directory
+      args:
+        SVC_LOGISTICS_HASH: "${SVC_LOGISTICS_HASH:-}"
     restart: unless-stopped
     environment:
       LDAP_ORGANISATION: "Allied Joint Support Agency"
@@ -141,6 +144,7 @@ services:
       PORT: "3000"
       DATABASE_URL: "postgres://elp:${ELP_DB_PASSWORD}@postgres:5432/elp"
       OIDC_ISSUER: "${PUBLIC_BASE_URL:-http://localhost:8088}/auth/realms/ajsa"
+      OIDC_ADDITIONAL_ISSUERS: "${OIDC_ADDITIONAL_ISSUERS:-}"
       OIDC_JWKS_URI: "http://sso:8080/auth/realms/ajsa/protocol/openid-connect/certs"
       OIDC_CLIENT_ID: "logistics-portal"
       PERSONNEL_WS_URL: "http://clearance:8080/clearance/services/personnel"

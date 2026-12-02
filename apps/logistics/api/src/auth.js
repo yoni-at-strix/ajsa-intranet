@@ -22,7 +22,7 @@ function requireUser(req, res, next) {
     return res.status(401).json({ error: 'Sign-in required' });
   }
   const token = header.slice(7);
-  jwt.verify(token, signingKey, { algorithms: ['RS256'], issuer: config.oidc.issuer }, (err, claims) => {
+  jwt.verify(token, signingKey, { algorithms: ['RS256'], issuer: config.oidc.issuers }, (err, claims) => {
     if (err) {
       return res.status(401).json({ error: 'Invalid or expired session', detail: err.message });
     }
